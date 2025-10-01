@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Buzzer Sync Game</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="app">
+    <header>
+      <h1>Buzzer Sync Game</h1>
+      <div class="controls">
+        <input id="name" placeholder="Ton prénom" />
+        <input id="color" type="color" value="#ff3b30" title="Choisis ta couleur" />
+        <input id="ytId" placeholder="YouTube video id (ex: dQw4w9WgXcQ)" />
+        <button id="load">Charger vidéo</button>
+        <button id="sync">Sync (host)</button>
+      </div>
+    </header>
+    <main>
+      <div id="video-area">
+        <div id="player"></div>
+        <div id="overlay" class="hidden">
+          <div id="overlay-content">
+            <div id="buzz-name"></div>
+            <div id="countdown">5</div>
+          </div>
+        </div>
+      </div>
+      <div id="hud">
+        <button id="buzz" class="big">BUZZ!</button>
+        <div id="status">Prêt</div>
+      </div>
+      <div id="log">
+        <h3>Dernier buzz</h3>
+        <div id="last">—</div>
+      </div>
+    </main>
+  </div>
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="https://www.youtube.com/iframe_api"></script>
+  <script src="client.js"></script>
+</body>
+</html>
